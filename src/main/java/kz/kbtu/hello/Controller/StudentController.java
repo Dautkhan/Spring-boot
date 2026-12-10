@@ -1,49 +1,52 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.Controller;
 
-
+import kz.kbtu.hello.Service.StudentService;
+import kz.kbtu.hello.Student;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 @RestController
 @RequestMapping("/students")
 public class StudentController {
 
     private final StudentService service;
 
-    public StudentController (StudentService service){
+    public StudentController(StudentService service) {
         this.service = service;
     }
 
     @GetMapping
-    public List<Student> getAll(){
+    public List<Student> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public Student getById(@PathVariable Long id ){
+    public Student getById(@PathVariable Long id) {
         return service.getById(id);
     }
+
     @GetMapping("/honors")
-    public List<Student>  getHonors(){
+    public List<Student> getHonors() {
         return service.getHonors();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Student create(@RequestBody Student student){
+    public Student create(@RequestBody Student student) {
         return service.create(student);
     }
 
     @PutMapping("/{id}")
-    public Student update(@PathVariable Long id, @RequestBody Student newData){
-        return service.update(id ,newData);
+    public Student update(@PathVariable Long id, @RequestBody Student newData) {
+        return service.update(id, newData);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id){
-         service.delete(id);
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 
 }

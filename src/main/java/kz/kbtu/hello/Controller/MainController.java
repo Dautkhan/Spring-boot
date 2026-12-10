@@ -1,4 +1,4 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.Controller;
 
 import org.springframework.web.bind.annotation.*;
 

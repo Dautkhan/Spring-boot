@@ -3,14 +3,9 @@
 //и возвращают данные (текст/JSON) прямо в ответ клиенту.
 // GetMapping ("/hello") направляй на этот метод
 
-package kz.kbtu.hello;
+package kz.kbtu.hello.Controller;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @RestController // класс обрабатывает HTTP-запросы и возвращает данные
 public class HelloController{

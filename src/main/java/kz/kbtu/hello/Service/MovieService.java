@@ -1,5 +1,6 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.Service;
 
+import kz.kbtu.hello.Movie;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
