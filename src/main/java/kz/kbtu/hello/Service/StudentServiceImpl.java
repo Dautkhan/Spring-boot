@@ -1,7 +1,7 @@
 package kz.kbtu.hello.Service;
 
 import kz.kbtu.hello.Repository.StudentRepository;
-import kz.kbtu.hello.Student;
+import kz.kbtu.hello.entity.Student;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -10,35 +10,45 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-public class StudentService {
+public class StudentServiceImpl implements IStudentService {
+
     private final StudentRepository repository;
 
     //DI
-    public StudentService(StudentRepository repository){
+    public StudentServiceImpl(StudentRepository repository){
         this.repository = repository;
     }
+
+    @Override
     public List<Student> getAll(){
         return repository.findAll();
     }
 
+    @Override
     public Student getById(Long id){
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found"));
 
     }
 
+    @Override
     public List <Student> getHonors(){
         return repository.findByGpaGreaterThanEqual(3.5);
     }
+
     // SQL:  SELECT * FROM students WHERE course = ?
+    @Override
     public List<Student> getByCourse (int course){
         return repository.findByCourse(course);
     }
+
+    @Override
     public Student create(Student student){
         student.setId(null);
         return repository.save(student);  // save вернёт студента уже с id
     }
 
+    @Override
     public Student update(Long id, Student newData){
         Student student = getById(id);  // нашли или 404
         student.setName(newData.getName());
@@ -47,6 +57,7 @@ public class StudentService {
         return repository.save(student); // записали изменения в базу
     }
 
+    @Override
     public void delete(Long id) {
         Student student = getById (id); // нашли или 404
          repository.delete(student);

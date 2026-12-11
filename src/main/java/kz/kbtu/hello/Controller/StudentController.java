@@ -1,7 +1,7 @@
 package kz.kbtu.hello.Controller;
 
-import kz.kbtu.hello.Service.StudentService;
-import kz.kbtu.hello.Student;
+import kz.kbtu.hello.Service.IStudentService;
+import kz.kbtu.hello.entity.Student;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,9 +11,9 @@ import java.util.List;
 @RequestMapping("/students")
 public class StudentController {
 
-    private final StudentService service;
+    private final IStudentService service;
 
-    public StudentController(StudentService service) {
+    public StudentController(IStudentService service) {
         this.service = service;
     }
 

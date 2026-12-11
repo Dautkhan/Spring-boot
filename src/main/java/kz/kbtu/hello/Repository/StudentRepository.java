@@ -1,5 +1,5 @@
 package kz.kbtu.hello.Repository;
-import kz.kbtu.hello.Student;
+import kz.kbtu.hello.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

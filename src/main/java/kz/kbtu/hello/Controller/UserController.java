@@ -1,6 +1,6 @@
 package kz.kbtu.hello.Controller;
 import kz.kbtu.hello.Service.UserService;
-import kz.kbtu.hello.User;
+import kz.kbtu.hello.entity.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;

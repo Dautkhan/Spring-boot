@@ -1,4 +1,4 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.entity;
 
 public class Movie {
     private Long id;

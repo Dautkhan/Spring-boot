@@ -1,4 +1,4 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.entity;
 
 import jakarta.persistence.*;
 @Entity

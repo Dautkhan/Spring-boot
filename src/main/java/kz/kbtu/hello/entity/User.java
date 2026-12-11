@@ -1,4 +1,4 @@
-package kz.kbtu.hello;
+package kz.kbtu.hello.entity;
 
 public class User {
     private Long id;
